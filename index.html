@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Font Viewer</title>
+    <meta name="description" content="Preview, copy, and print text using system or uploaded fonts. Try different weights and families instantly." />
+    <link rel="canonical" href="https://flecart.github.io/font-visualizer" />
+    <meta name="theme-color" content="#0f1115" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Font Viewer" />
+    <meta property="og:description" content="Preview, copy, and print text using system or uploaded fonts." />
+    <meta property="og:url" content="https://flecart.github.io/font-visualizer" />
+    <meta property="og:image" content="logo512.png" />
+    <meta property="og:image:alt" content="Font Viewer icon" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Font Viewer" />
+    <meta name="twitter:description" content="Preview, copy, and print text using system or uploaded fonts." />
+    <meta name="twitter:image" content="logo512.png" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="font-visualizer.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="logo192.png" />
+    <link rel="apple-touch-icon" href="logo192.png" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="container" id="app">
+      <header class="app-header">
+        <h1>Font Viewer</h1>
+        <p class="muted">Preview, copy, and print text with system or uploaded fonts.</p>
+      </header>
+
+      <section class="controls grid">
+        <div>
+          <label for="fontFamily">Font family</label>
+          <select id="fontFamily" aria-label="Font family"></select>
+        </div>
+
+        <div>
+          <label for="fontWeight">Weight</label>
+          <select id="fontWeight" aria-label="Font weight">
+            <option value="100">100</option>
+            <option value="200">200</option>
+            <option value="300">300</option>
+            <option value="400" selected>400 (normal)</option>
+            <option value="500">500</option>
+            <option value="600">600</option>
+            <option value="700">700 (bold)</option>
+            <option value="800">800</option>
+            <option value="900">900</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fontFile">Upload font (.ttf, .otf, .woff, .woff2)</label>
+          <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,application/font-woff,application/font-woff2" />
+        </div>
+
+        <div class="actions">
+          <button id="copyBtn" type="button" class="contrast">Copy text</button>
+          <button id="printBtn" type="button" class="secondary">Print</button>
+        </div>
+      </section>
+
+      <section class="editor">
+        <label for="textInput" class="visually-hidden">Text</label>
+        <textarea id="textInput" placeholder="Type your text here…" rows="6"></textarea>
+      </section>
+
+      <section class="preview">
+        <article class="preview-card">
+          <div id="previewBox" class="preview-box"></div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="src/main.ts"></script>
+  </body>
+  </html>
+
+
